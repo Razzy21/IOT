@@ -11,7 +11,7 @@
 // ---------- Network ----------
 const char* WIFI_SSID = WIFI_SSID_S;
 const char* WIFI_PASS = WIFI_PASS_S;
-const char* MQTT_HOST = "172.20.10.3";   // your laptop for now, the Pi later
+const char* MQTT_HOST = "172.20.10.9";   // ESP32 broker (board #2)
 const int   MQTT_PORT = 1883;
 
 const char* T_TELEMETRY = "iot/fall/node01/telemetry";
@@ -132,7 +132,7 @@ void maintainNetwork() {
   if (!mqtt.connected() && millis() - lastMqttTry > 3000) {
     lastMqttTry = millis();
     Serial.println("MQTT: connecting...");
-    if (mqtt.connect("node01")) {
+    if (mqtt.connect("node01", MQTT_USER_S, MQTT_PASS_S)) {
       Serial.println("MQTT connected");
       mqtt.publish(T_STATUS, "online", true, 1);
     }
