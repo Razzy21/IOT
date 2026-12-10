@@ -1,0 +1,5 @@
+user esp32_node
+topic write iot/fall/node01/#
+
+user dashboard
+topic read iot/fall/#

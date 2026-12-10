@@ -1,0 +1,6 @@
+#define WIFI_SSID_S "Rafeeq "
+#define WIFI_PASS_S "12345678"
+#define MQTT_USER_S "esp32_node"
+#define MQTT_PASS_S "node123"
+#define DASH_USER_S "dashboard"
+#define DASH_PASS_S "FOREHEAD2"
